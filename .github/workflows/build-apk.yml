@@ -1,0 +1,43 @@
+name: Build KarKatmani APK
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Projeyi arşivden çıkar
+        run: unzip -o KarKatmani-APK-Build.zip -d project
+
+      - name: JDK 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK lisanslarını ve API 35 bileşenlerini hazırla
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Gradle 8.10.2 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Debug APK derle
+        working-directory: project
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK dosyasını çıktı olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: KarKatmani-APK
+          path: project/app/build/outputs/apk/debug/app-debug.apk
