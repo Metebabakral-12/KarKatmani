@@ -240,6 +240,8 @@ jobs:
         run: |
           TAG="v1.0.0-${{ github.run_number }}"
           gh release create "$TAG" project/app/build/outputs/apk/debug/app-debug.apk \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
             --title "KarKatmani APK ($TAG)" \
             --notes "Dogrudan telefona indirmek icin asagidaki app-debug.apk dosyasina dokunun." \
             --latest
