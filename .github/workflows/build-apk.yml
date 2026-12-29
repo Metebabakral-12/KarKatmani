@@ -211,7 +211,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+        
       - name: Android SDK lisanslarini ve API 35 bilesenlerini hazirla
         run: |
           yes | sdkmanager --licenses > /dev/null || true
